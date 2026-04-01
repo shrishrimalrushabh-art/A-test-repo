@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flex + Grid Learning Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Learn CSS Flexbox + Grid with a Simple Game</h1>
+    <p>Use the buttons to swap between <strong>Flex</strong> and <strong>Grid</strong> layout and see how elements move.</p>
+  </header>
+
+  <section class="controls">
+    <button id="flexBtn">Flex layout</button>
+    <button id="gridBtn">Grid layout</button>
+    <button id="resetBtn">Reset</button>
+  </section>
+
+  <section class="board" id="board">
+    <div class="tile tile-a">A</div>
+    <div class="tile tile-b">B</div>
+    <div class="tile tile-c">C</div>
+    <div class="tile tile-d">D</div>
+    <div class="tile tile-e">E</div>
+    <div class="tile tile-f">F</div>
+  </section>
+
+  <section class="explanation">
+    <h2>How this works</h2>
+    <h3>Flexbox</h3>
+    <p>Flexbox is best for 1-dimensional layouts (row or column).<br>
+      On flex mode, tiles line up and wrap as needed, and each tile can be made equal with <code>flex: 1</code>.</p>
+
+    <h3>Grid</h3>
+    <p>Grid is best for 2-dimensional layouts (rows + columns).<br>
+      On grid mode, tiles align to defined rows and columns with <code>grid-template-columns</code>.</p>
+
+    <h3>Try the Game</h3>
+    <ul>
+      <li>Click "Flex layout": container becomes <code>display: flex</code>.</li>
+      <li>Click "Grid layout": container becomes <code>display: grid</code>.</li>
+      <li>Compare how A-F are placed and wrapped.</li>
+    </ul>
+  </section>
+
+  <script>
+    const board = document.getElementById('board');
+    const flexBtn = document.getElementById('flexBtn');
+    const gridBtn = document.getElementById('gridBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function setFlex() {
+      board.className = 'board flex-mode';
+      board.querySelector('p')?.remove();
+    }
+
+    function setGrid() {
+      board.className = 'board grid-mode';
+      board.querySelector('p')?.remove();
+    }
+
+    function setReset() {
+      board.className = 'board';
+    }
+
+    flexBtn.addEventListener('click', setFlex);
+    gridBtn.addEventListener('click', setGrid);
+    resetBtn.addEventListener('click', setReset);
+  </script>
+</body>
+</html>
